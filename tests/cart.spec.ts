@@ -9,6 +9,11 @@ test.beforeEach(async ({ page }) => {
   await loginPage.login("standard_user", "secret_sauce");
 });
 
+test.afterEach(async ({}, testInfo) => {
+  console.log("Finished Test:", testInfo.title);
+  console.log("Test Status:", testInfo.status);
+});
+
 test("CART-001: User can add a product to the basket", async ({ page }) => {
   const inventoryPage = new InventoryPage(page);
 
